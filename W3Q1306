@@ -1,0 +1,23 @@
+
+class Solution {
+    public boolean canReach(int[] arr, int start) {
+
+        // If index is outside the array or already visited
+        if (start < 0 || start >= arr.length || arr[start] == -1) {
+            return false;
+        }
+
+        // If we find zero
+        if (arr[start] == 0) {
+            return true;
+        }
+
+        // Mark current index as visited
+        int jump = arr[start];
+        arr[start] = -1;
+
+        // Check both possible directions
+        return canReach(arr, start + jump) ||
+               canReach(arr, start - jump);
+    }
+}
